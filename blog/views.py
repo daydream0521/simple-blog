@@ -1,0 +1,62 @@
+from django.http import HttpResponse
+from django.shortcuts import render
+from . import models
+from django.core.paginator import Paginator
+from django.db.models import Q
+# Create your views here.
+def index(request):
+    posts = models.Post.objects.all()
+    page_number = request.GET.get('page')
+    paginator = Paginator(posts,3)
+    page_obj = paginator.get_page(page_number)
+    return render(
+        request,
+        'blog/index.html',
+        context={
+            'page_obj':page_obj,
+        }
+    )
+
+def detail(request,post_id):
+    # 路径参数需要使用形参来传参
+    post = models.Post.objects.get(id=post_id)
+    return render(
+        request,
+        'blog/detail.html',
+        context={
+            'post':post,
+        }
+    )
+
+def category(request,category_id):
+    category = models.Category.objects.get(id=category_id)
+
+    posts = models.Post.objects.filter(category=category)
+
+    return render(
+        request,
+        'blog/category.html',
+        {
+            "category":category,
+            "posts":posts
+        }
+    )
+
+def about(request):
+    return render(request,'blog/about.html')
+
+def search(request):
+    print("hello i am search")
+    query = request.GET.get('q')
+    posts = models.Post.objects.filter(Q(title__icontains=query) |
+                                       Q(content__icontains=query)
+                                       ) if query else models.Post.objects.none()
+
+    return render(
+        request,
+        'blog/search.html',
+        {
+            "posts":posts,
+            "query":query,
+        }
+    )

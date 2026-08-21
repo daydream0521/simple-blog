@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}
+查询{{ query }}
+{% endblock %}
+
+{% block content %}
+<h2>
+    查询：{{ query }}
+</h2>
+
+{% for post in posts %}
+<div class="article">
+    <h2>
+        {% if post.cover %}
+        <img
+                src="{{ post.cover.url }}"
+                alt="{{ post.title }}"
+                class="post-cover"
+                style="width: 25%;height: 25%"
+        >
+        {% endif %}
+        <a href="{% url 'blog:detail' post.id %}">
+            {{ post.title }}
+        </a>
+    </h2>
+
+    <p class="meta">
+        {{ post.created_at }}
+
+        |
+
+        {{ post.category.name }}
+    </p>
+
+    <p>
+        {{ post.content|truncatechars:100 }}
+    </p>
+    <hr>
+</div>
+    {% empty %}
+    <h2>
+        检索的内容不存在
+    </h2>
+{% endfor %}
+
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ post.title }}
+{% endblock %}
+
+{% block content %}
+<div class="article">
+    {% if post.cover %}
+    <img
+        src="{{ post.cover.url }}"
+        alt="{{ post.title }}"
+        class="post-cover"
+    >
+    {% endif %}
+<h1>
+    {{ post.title }}
+</h1>
+
+<p>
+    {{ post.created_at }}
+</p>
+
+<p>
+    分类：
+    {{ post.category.name }}
+</p>
+<p>
+    标签：
+    {% for tag in post.tags.all %}
+    {{ tag.name }}
+    {% endfor %}
+</p>
+</div>
+<hr>
+{{ post.content }}
+
+{% endblock %}
