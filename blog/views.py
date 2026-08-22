@@ -21,13 +21,15 @@ def index(request):
 def detail(request,post_id):
     # 路径参数需要使用形参来传参
     post = models.Post.objects.get(id=post_id)
-    content_html = markdown.markdown(
-        post.content,
+    md = markdown.Markdown(
         extensions=[
             'fenced_code',
             'tables',
             'codehilite',
+            'toc',
         ])
+    content_html = md.convert(post.content)
+    toc_html = md.toc
 
     return render(
         request,
@@ -35,6 +37,7 @@ def detail(request,post_id):
         context={
             'post':post,
             'content_html':content_html,
+            'toc_html':toc_html,
         }
     )
 

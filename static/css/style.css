@@ -64,3 +64,27 @@ h1 {
 .codehilite pre code {
     font-family: Consolas,monospace;
 }
+
+/*add some simple styles to toc;default without any styles*/
+.toc {
+    padding: 16px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.toc ul {
+    padding-left: 20px;
+}
+
+.toc a {
+    text-decoration: none;
+    color: gray;
+}
+
+.markdown-body img{
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+}

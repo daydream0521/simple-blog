@@ -45,3 +45,9 @@ class Post(models.Model):
     class Meta:
         ordering = ['-created_at']
 
+class ArticleImage(models.Model):
+    image = models.ImageField(upload_to='article_images/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.image.name
