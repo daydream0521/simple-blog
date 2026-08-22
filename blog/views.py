@@ -8,7 +8,7 @@ import markdown
 def index(request):
     posts = models.Post.objects.all()
     page_number = request.GET.get('page')
-    paginator = Paginator(posts,3)
+    paginator = Paginator(posts,5)
     page_obj = paginator.get_page(page_number)
     return render(
         request,
@@ -21,12 +21,16 @@ def index(request):
 def detail(request,post_id):
     # 路径参数需要使用形参来传参
     post = models.Post.objects.get(id=post_id)
+    # 只有通过创建md对象的方式才可以添加扩展package的字段 toc等
     md = markdown.Markdown(
         extensions=[
             'fenced_code',
             'tables',
             'codehilite',
             'toc',
+            'footnotes', # 脚注，也是独立的html结构，但是会自动生成不需要想toc一样
+            'pymdownx.tilde',
+            'pymdownx.tasklist', # 允许前端出现任务列表——当然，这不包括与后端交互逻辑
         ])
     content_html = md.convert(post.content)
     toc_html = md.toc

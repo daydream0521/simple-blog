@@ -88,3 +88,29 @@ h1 {
     display: block;
     margin: 20px auto;
 }
+
+.task-list {
+    list-style: none;
+}
+
+.task-list-item input{
+    margin-right: 8px;
+}
+
+.codehilite {
+    position: relative;
+}
+/*relative是给absolute用来做为位置参照的*/
+.copy-code-button {
+    position: absolute;
+
+    top:8px;
+    right:8px;
+
+    padding:4px 10px;
+
+    border:none;
+    border-radius:4px;
+
+    cursor:pointer;
+}
