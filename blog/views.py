@@ -3,6 +3,7 @@ from django.shortcuts import render
 from . import models
 from django.core.paginator import Paginator
 from django.db.models import Q
+import markdown
 # Create your views here.
 def index(request):
     posts = models.Post.objects.all()
@@ -20,11 +21,20 @@ def index(request):
 def detail(request,post_id):
     # 路径参数需要使用形参来传参
     post = models.Post.objects.get(id=post_id)
+    content_html = markdown.markdown(
+        post.content,
+        extensions=[
+            'fenced_code',
+            'tables',
+            'codehilite',
+        ])
+
     return render(
         request,
         'blog/detail.html',
         context={
             'post':post,
+            'content_html':content_html,
         }
     )
 
