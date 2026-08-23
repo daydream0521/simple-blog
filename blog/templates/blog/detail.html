@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+{% load static %}
+
 {% block title %}
 {{ post.title }}
 {% endblock %}
@@ -33,13 +35,23 @@
 </p>
 </div>
 <hr>
-{% if toc_html %}
-    <div class="toc">
-        {{ toc_html|safe }}
+    <div class="article-layout">
+
+        <aside class="toc-sidebar">
+            {% if toc_html %}
+                <div class="toc">
+                    {{ toc_html|safe }}
+                </div>
+            {% endif %}
+        </aside>
+
+        <article class="markdown-body">
+            {{ content_html|safe }}
+        </article>
     </div>
-{% endif %}
-<div class="markdown-body">
-    {{ content_html|safe }}
-</div>
+{% block js %}
+	<script src="{% static 'js/code-copy.js' %}"></script>
+	<script src="{% static 'js/toc.js' %}"></script>
+{% endblock %}
 
 {% endblock %}

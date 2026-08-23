@@ -114,3 +114,45 @@ h1 {
 
     cursor:pointer;
 }
+
+.article-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.toc-sidebar {
+    width: 220px;
+    position: sticky;
+    top: 20px;
+}
+
+.toc-sidebar a {
+    text-decoration: none;
+}
+
+.toc-sidebar a:hover {
+    color: dodgerblue;
+    font-weight: bold;
+}
+
+.toc-sidebar a.active {/*.active是通过js来负责切换状态*/
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.markdown-body {
+    flex: 1;
+    min-width: 0;
+}
+/*当屏幕<800px的时候，取消左右布局让目录回到正文上方*/
+@media (max-width: 800px) {
+    .article-layout {
+        display: block;
+    }
+
+    .toc-sidebar {
+        width: auto;
+        position: static;
+    }
+}
