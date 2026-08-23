@@ -49,9 +49,13 @@
             {{ content_html|safe }}
         </article>
     </div>
+    <button id="back-to-top" class="back-to-top">
+        click me
+    </button>
 {% block js %}
 	<script src="{% static 'js/code-copy.js' %}"></script>
 	<script src="{% static 'js/toc.js' %}"></script>
+	<script src="{% static 'js/back-to-top.js' %}"></script>
 {% endblock %}
 
 {% endblock %}

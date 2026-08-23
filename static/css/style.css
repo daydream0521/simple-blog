@@ -1,8 +1,20 @@
+header {
+    position: sticky;
+    top: 0;
+    background: white;
+
+    z-index: 100;
+}
+
+header h1 {
+    margin-top: 0;
+    margin-bottom: 30px;
+}
 body {
     font-family: Arial,sans-serif;
     max-width: 900px;
-    margin: auto;
-    padding: 20px;
+    margin: 0 auto;/*清除上下边距并且水平居中*/
+    /*padding: 20px; 会导致内部的header受影响*/
     background: #f5f5f5;
 }
 
@@ -16,10 +28,10 @@ nav {
 /*}*/
 nav a{
     background: white;
-    padding: 20px;
+    /*padding: 10px;*/
     margin-bottom: 20px;
     border-radius: 8px;
-    margin-right: 10px;
+    margin-right: 20px;
 }
 
 .article {
@@ -124,7 +136,9 @@ h1 {
 .toc-sidebar {
     width: 220px;
     position: sticky;
-    top: 20px;
+    top: 90px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
 }
 
 .toc-sidebar a {
@@ -155,4 +169,39 @@ h1 {
         width: auto;
         position: static;
     }
+}
+/*平滑滚动*/
+html {
+    scroll-behavior: smooth;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+    scroll-margin-top: 100px;
+}
+
+/*==============*/
+/*按钮样式*/
+.back-to-top {
+    position: fixed;
+
+    right: 30px;
+    bottom: 30px;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 5%;
+
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.back-to-top.visible {
+    opacity: 1;/*用透明度的变化表示类似淡入淡出效果*/
+    pointer-events: auto;
 }
