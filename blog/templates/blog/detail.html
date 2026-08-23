@@ -52,10 +52,19 @@
     <button id="back-to-top" class="back-to-top">
         click me
     </button>
+    {# 加一个点赞按钮 #}
+    <button id="like-button" data-url="{% url 'blog:like_post' post.id %}">
+        点赞
+    </button>
+    <span id="like-count">
+        {{ post.likes }}
+    </span>
+
 {% block js %}
 	<script src="{% static 'js/code-copy.js' %}"></script>
 	<script src="{% static 'js/toc.js' %}"></script>
 	<script src="{% static 'js/back-to-top.js' %}"></script>
+	<script src="{% static 'js/like.js' %}"></script>
 {% endblock %}
 
 {% endblock %}

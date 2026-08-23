@@ -1,4 +1,4 @@
-from django.http import HttpResponse
+from django.http import HttpResponse,JsonResponse
 from django.shortcuts import render
 from . import models
 from django.core.paginator import Paginator
@@ -77,3 +77,12 @@ def search(request):
             "query":query,
         }
     )
+
+def like_post(request,post_id):
+    post = models.Post.objects.get(id=post_id)
+    post.likes = post.likes + 1
+    post.save()
+
+    return JsonResponse({
+        'likes':post.likes
+    })

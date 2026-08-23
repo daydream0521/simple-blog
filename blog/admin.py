@@ -18,7 +18,12 @@ class PostAdmin(admin.ModelAdmin):
         'category',
         'created_at',
         'updated_at',
+        'post_likes'
     )
+    def post_likes(self,obj):
+        return obj.likes
+    post_likes.short_description = '喜欢你'
+
     # 自动生成的搜索框，生成的是元组内容或的结果
     search_fields = (
         'title',
