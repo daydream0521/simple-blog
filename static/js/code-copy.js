@@ -1,4 +1,4 @@
-const codeBlocks = document.querySelectorAll('.codehilite')
+const codeBlocks = document.querySelectorAll('.codehilite,.highlight');
 
 codeBlocks.forEach((block) => {
     const button = document.createElement('button')

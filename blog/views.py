@@ -24,7 +24,7 @@ def detail(request,post_id):
     # 只有通过创建md对象的方式才可以添加扩展package的字段 toc等
     md = markdown.Markdown(
         extensions=[
-            'fenced_code',
+            'pymdownx.superfences',
             'tables',
             'codehilite',
             'toc',
