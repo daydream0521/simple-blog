@@ -53,12 +53,14 @@
         click me
     </button>
     {# 加一个点赞按钮 #}
-    <button id="like-button" data-url="{% url 'blog:like_post' post.id %}">
+    {% csrf_token %}{# 会被渲染成一个隐藏的input框 #}
+    <button id="like-button" data-url="{% url 'blog:like_post' post.id %}" class="like-button">
         点赞
-    </button>
-    <span id="like-count">
+        <div id="like-count">
         {{ post.likes }}
-    </span>
+        </div>
+    </button>
+
 
 {% block js %}
 	<script src="{% static 'js/code-copy.js' %}"></script>

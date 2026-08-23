@@ -79,6 +79,12 @@ def search(request):
     )
 
 def like_post(request,post_id):
+    if request.method != 'POST':
+        return JsonResponse({
+            "error":"POST required"
+        },
+            status=400
+        )
     post = models.Post.objects.get(id=post_id)
     post.likes = post.likes + 1
     post.save()

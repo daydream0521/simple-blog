@@ -205,3 +205,17 @@ html {
     opacity: 1;/*用透明度的变化表示类似淡入淡出效果*/
     pointer-events: auto;
 }
+
+.like-button {
+    position: fixed;
+
+    /*left: 30px;*/
+    bottom: 30px;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 5%;
+    cursor: pointer;
+}
